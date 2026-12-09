@@ -1,0 +1,22 @@
+Build a production-ready web app from the attached UI designs. Use them as the exact visual spec: same layout, spacing, colors, typography, radii, shadows, icons, and motion. Do not redesign or add your own styling.
+STACK
+- Next.js (App Router) + TypeScript + Tailwind. Turn the designs into reusable components and design tokens (colors, type scale, spacing, radii) in one theme file.
+- Installable PWA: manifest, icons, service worker, full-screen standalone mode, safe-area insets for iPhone notch/home bar, and no zoom-on-input. Must feel native on iPhone Safari (Add to Home Screen) and desktop Chrome/Safari/Edge on Windows and Mac.
+- Responsive: phone layout below 768px (list screen and chat screen as separate views with back navigation), desktop layout above it (sidebar plus chat side by side), matching the designs for each.
+BACKEND: HERMES AGENT GATEWAY
+- The app connects to my self-hosted Nous Research Hermes Agent gateway. Before writing any integration code, read the current Hermes Agent docs and source (github.com/NousResearch/hermes-agent) to confirm the real API: endpoints, auth, how profiles/bots are listed, streaming format, sessions/history, and approvals. Do not guess endpoint shapes. If something isn't supported by the API, tell me instead of faking it.
+- All gateway calls go through Next.js server routes (a proxy). The gateway URL and API key live only in server env vars (HERMES_GATEWAY_URL, HERMES_API_KEY), never in client code. Provide .env.example with those names and no values.
+- Load every bot/profile from the gateway on startup. Show each with its real name, avatar, and description from the gateway; generate a clean initial-letter avatar only if none exists.
+- Chat: send messages to the selected bot, stream replies token by token, render Markdown and code blocks, show tool-call or working states if the API exposes them, and support stop/cancel.
+- History: load real past sessions and messages per bot from the gateway, with an option to start a new chat.
+- If the gateway exposes approvals, scheduled jobs/routines, or file attachments, wire them into the matching designed screens. Otherwise hide those screens rather than showing fake content.
+- Connection handling: clear loading, empty, offline, and error states in the design's style, plus auto-reconnect.
+NO PLACEHOLDER DATA
+- Remove every mock bot, fake message, sample name, lorem ipsum, demo avatar, and hardcoded count from the designs. Only real data from the gateway appears. Where there's no data yet, show a designed empty state, never sample content.
+- No hardcoded URLs, keys, or user details anywhere in the code.
+SECURITY
+- Add a simple app login (single password from an env var, hashed and checked server-side, with an httpOnly session cookie) so the app isn't open to anyone who reaches the URL.
+- It will be served on my private Tailscale network over HTTPS. Don't add public tunnels.
+DELIVERABLES
+- Full source, a README with setup steps (env vars, build, run with `npm run build && npm start` and a Dockerfile/docker-compose), and how to install it as an app on iPhone and PC.
+- Before finishing, check the app against each design screen at 390px and 1440px widths and fix any visual mismatches. Then confirm that bots, chat streaming, and history work against the real gateway API as documented. You can hotlink images from the html

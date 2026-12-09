@@ -1,0 +1,6 @@
+{
+  "name": "Hermes Companion",
+  "description": "Self-hosted web and mobile PWA client for Nous Research Hermes Agent gateway.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
